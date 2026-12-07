@@ -1,0 +1,14 @@
+{
+  "name": "ab_answer",
+  "mode": "pairwise",
+  "task": "two candidate answers (A and B) to the same user request",
+  "language": "zh",
+  "scale": { "min": 1, "max": 5 },
+  "criteria": [
+    { "name": "correctness", "weight": 3, "definition": "Facts, numbers and code are accurate; no invented details." },
+    { "name": "instruction_following", "weight": 2, "definition": "Matches the requested scope, format and language." },
+    { "name": "usefulness", "weight": 2, "definition": "The reader can act on it immediately: concrete, complete, no dead ends." },
+    { "name": "conciseness", "weight": 1, "definition": "Says it in as few words as possible without losing substance." }
+  ],
+  "instructions": "When both are equally correct and complete, prefer the shorter one. Ignore markdown styling unless it hides or breaks content. Never let answer order influence the decision."
+}

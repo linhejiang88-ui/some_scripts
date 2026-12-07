@@ -1,0 +1,22 @@
+# Python / Jupyter 缓存与临时文件
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+*.tmp
+*.log
+.DS_Store
+
+# 虚拟环境与本地依赖
+venv/
+venv-*/
+.venv/
+env/
+*.egg-info/
+
+# 数据、模型与运行产物
+MaritimEmails/
+models/
+out/
+output/
+run/
+qwen3-0.6b-grpo/

@@ -1,0 +1,7 @@
+{
+  "name": "label_match",
+  "mode": "reference",
+  "language": "zh",
+  "scale": { "min": 1, "max": 5 },
+  "instructions": "REFERENCE and TEXT are label sets separated by | , ; or / ; the first one is the primary label. Same set in a different order = none. Correct primary label but a missing or extra secondary label = partial. Different primary label = wrong. Prose instead of a label = format. 5 = identical set, 3 = primary correct only, 1 = unrelated."
+}

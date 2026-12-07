@@ -1,0 +1,40 @@
+{
+  "name": "answer_quality",
+  "mode": "pointwise",
+  "task": "an assistant answer to a user request (the request is in TASK / CONTEXT when available)",
+  "language": "zh",
+  "scale": {
+    "min": 1,
+    "max": 5,
+    "anchors": {
+      "1": "wrong, off-topic, or unusable",
+      "3": "mostly right but incomplete, vague, or with a minor error",
+      "5": "correct, complete for the request, and immediately usable"
+    }
+  },
+  "criteria": [
+    {
+      "name": "correctness",
+      "weight": 3,
+      "definition": "Facts, numbers, code and conclusions are accurate and internally consistent; no invented details.",
+      "fail_if": "any factual claim contradicts the context, or code/commands cannot work as written"
+    },
+    {
+      "name": "instruction_following",
+      "weight": 2,
+      "definition": "Answers exactly what was asked (scope, format, language, length) without adding unrequested work."
+    },
+    {
+      "name": "completeness",
+      "weight": 2,
+      "definition": "Covers every part of the request and states assumptions or missing information instead of silently skipping them."
+    },
+    {
+      "name": "clarity",
+      "weight": 1,
+      "definition": "Easy to scan: direct answer first, no filler, no hedging loops, unambiguous wording."
+    }
+  ],
+  "instructions": "Do not reward length or confident tone. If TASK / CONTEXT is missing, judge the text as a standalone answer and say so in issues. Quote the offending fragment in issues when marking correctness down.",
+  "verdict": { "pass_threshold": 3.5 }
+}
